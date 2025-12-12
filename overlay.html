@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Model Selection Overlay - ProgrameX</title>
+<!-- <link rel="stylesheet" href="styles.css"> -->
+<style>/* Custom Scrollbar for clean look */
+::-webkit-scrollbar {
+    width: 8px
+    }
+::-webkit-scrollbar-track {
+    background: transparent
+    }
+::-webkit-scrollbar-thumb {
+    background: #282e39;
+    border-radius: 4px
+    }
+/* Midnight Glass Specifics */
+.glass-panel {
+    background-color: rgba(11, 14, 20, 0.85);
+    /* --bg-depth with opacity */
+    backdrop-filter: blur(20px);
+    border: 1px solid #282e39;
+    /* --border-subtle */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5)
+    }
+.model-card {
+    background-color: rgba(22, 27, 38, 0.6);
+    /* --bg-surface */
+    transition: all 0.15s ease-out;
+    border: 1px solid transparent
+    }
+.model-card:hover {
+    border-color: #3c83f6;
+    /* --accent-primary */
+    box-shadow: 0 0 15px rgba(60, 131, 246, 0.3);
+    /* --accent-glow */
+    background-color: rgba(22, 27, 38, 0.8)
+    }
+/* Checkbox customization */
+.custom-checkbox:checked {
+    background-image: url(images/checkbox.png)
+    }</style>
+</head>
+<body class="relative flex min-h-screen w-full flex-col bg-[#050608] font-display overflow-hidden items-center justify-center">
+<!-- Background Decoration (Abstract gradients for depth) -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-900/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Modal Overlay Wrapper -->
+<div class="relative z-10 flex w-full h-full items-center justify-center p-4">
+<!-- Modal Container: Midnight Glass V6 -->
+<div class="glass-panel w-full max-w-[600px] flex flex-col rounded-xl overflow-hidden animate-modal-entrance">
+<!-- Header -->
+<header class="flex items-center justify-between border-b border-[#282e39] px-6 py-5">
+<div class="flex items-center gap-3 text-white">
+<div class="flex items-center justify-center text-primary">
+<span class="material-symbols-outlined !text-[28px]">token</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">ProgrameX</h2>
+</div>
+<button class="flex items-center justify-center text-[#9ca7ba] hover:text-white transition-colors rounded-lg p-1 hover:bg-[#282e39]/50">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Content Area: Model Stack -->
+<div class="flex flex-col p-6 gap-3">
+<h3 class="text-[#9ca7ba] text-xs font-bold uppercase tracking-wider mb-1 ml-1">Select Model</h3>
+<!-- Card 1: Gemini Pro 3 -->
+<label class="model-card group relative flex items-center gap-4 px-4 py-4 rounded-xl cursor-pointer">
+<div class="text-white flex items-center justify-center rounded-lg bg-[#282e39] shrink-0 size-12 group-hover:bg-primary/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-white text-base font-bold leading-normal">Gemini Pro 3</p>
+<p class="text-[#9ca7ba] text-sm font-medium leading-normal">Logic &amp; Security</p>
+</div>
+<div class="shrink-0 flex items-center">
+<input checked="" class="custom-checkbox h-5 w-5 rounded-full border-[#3b4454] border-2 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 focus:border-primary checked:bg-primary checked:border-primary cursor-pointer transition-all" name="model_selection" type="radio"/>
+</div>
+</label>
+<!-- Card 2: DeepSeek V3 -->
+<label class="model-card group relative flex items-center gap-4 px-4 py-4 rounded-xl cursor-pointer">
+<div class="text-white flex items-center justify-center rounded-lg bg-[#282e39] shrink-0 size-12 group-hover:bg-primary/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-white text-base font-bold leading-normal">DeepSeek V3</p>
+<p class="text-[#9ca7ba] text-sm font-medium leading-normal">Code Expert</p>
+</div>
+<div class="shrink-0 flex items-center">
+<input class="custom-checkbox h-5 w-5 rounded-full border-[#3b4454] border-2 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 focus:border-primary checked:bg-primary checked:border-primary cursor-pointer transition-all" name="model_selection" type="radio"/>
+</div>
+</label>
+<!-- Card 3: Gemini Flash -->
+<label class="model-card group relative flex items-center gap-4 px-4 py-4 rounded-xl cursor-pointer">
+<div class="text-white flex items-center justify-center rounded-lg bg-[#282e39] shrink-0 size-12 group-hover:bg-primary/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-white text-base font-bold leading-normal">Gemini Flash</p>
+<p class="text-[#9ca7ba] text-sm font-medium leading-normal">Speed</p>
+</div>
+<div class="shrink-0 flex items-center">
+<input class="custom-checkbox h-5 w-5 rounded-full border-[#3b4454] border-2 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 focus:border-primary checked:bg-primary checked:border-primary cursor-pointer transition-all" name="model_selection" type="radio"/>
+</div>
+</label>
+</div>
+<!-- Footer: Action Bar -->
+<div class="p-6 pt-2">
+<div class="flex gap-3 justify-end items-center">
+<!-- Ghost Button -->
+<button class="flex items-center justify-center h-10 px-4 rounded-xl border border-[#282e39] hover:bg-[#282e39]/50 text-[#9ca7ba] hover:text-white text-sm font-bold tracking-[0.015em] transition-all">
+<span class="material-symbols-outlined mr-2 !text-[18px]">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+<!-- Gradient Button -->
+<button class="flex items-center justify-center h-10 px-4 rounded-xl bg-gradient-to-br from-[#ffd700] to-[#d97706] hover:brightness-110 text-black text-sm font-bold tracking-[0.015em] shadow-lg shadow-orange-500/20 transition-all">
+<span>👑 Deep Explain</span>
+</button>
+<!-- Primary Button -->
+<button class="flex items-center justify-center h-10 px-6 rounded-xl bg-primary hover:bg-blue-600 text-white text-sm font-bold tracking-[0.015em] shadow-lg shadow-blue-500/20 transition-all">
+<span class="material-symbols-outlined mr-2 !text-[18px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

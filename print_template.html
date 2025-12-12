@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProgrameX AI Technical Report</title>
+<!-- Fonts -->
+<!-- Tailwind CSS -->
+<link href="styles.css" rel="stylesheet"/>
+<style>
+        /* Print Specific Styles */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .page-container {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-height: 100vh !important;
+                border-radius: 0 !important;
+            }
+
+            /* Ensure footer stays at bottom of printed page */
+            .report-footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 0 2cm 1cm 2cm; /* Match page margins */
+                background: white;
+            }
+
+            /* Prevent breaks inside critical elements */
+            .no-break {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Screen Preview Styles */
+        .page-container {
+            width: 210mm;
+            min-height: 297mm;
+            /* 2cm padding approx = 75px */
+            padding: 2cm;
+            margin: auto;
+        }
+    </style>
+</head>
+<body class="bg-[#52525b] font-display antialiased min-h-screen flex flex-col items-center">
+<!-- Top Navigation Bar (Screen Only) -->
+<nav class="no-print w-full bg-white border-b border-gray-200 sticky top-0 z-50">
+<div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">dataset</span>
+</div>
+<h1 class="font-bold text-gray-900 text-lg">Print Preview</h1>
+</div>
+<div class="flex items-center gap-3">
+<button id="print-btn" class="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    Print / Save PDF
+                </button>
+<button class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-900 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                    Close
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area (Simulated A4 Paper) -->
+<main class="w-full flex-grow py-12 print:py-0 overflow-y-auto">
+<div class="page-container bg-white shadow-2xl relative flex flex-col">
+<!-- Report Header -->
+<header class="flex flex-col items-center mb-12 border-b-2 border-primary pb-8">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-[48px]">deployed_code</span>
+</div>
+<h1 class="text-4xl font-[800] text-black tracking-tight text-center uppercase leading-tight mb-2">
+                    ProgrameX AI<br/>Technical Report
+                </h1>
+<p class="text-gray-500 font-medium text-sm tracking-widest uppercase">Confidential Analysis Document</p>
+</header>
+<!-- Metadata Grid -->
+<section class="grid grid-cols-2 gap-x-12 gap-y-6 mb-12">
+<div class="flex flex-col border-l-4 border-gray-200 pl-4">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Report ID</span>
+<span class="text-black font-mono font-medium">#PGX-9921-ALPHA</span>
+</div>
+<div class="flex flex-col border-l-4 border-gray-200 pl-4">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Date Generated</span>
+<span class="text-black font-medium">October 24, 2023</span>
+</div>
+<div class="flex flex-col border-l-4 border-gray-200 pl-4">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Author</span>
+<span class="text-black font-medium">EREN Taraneh</span>
+</div>
+<div class="flex flex-col border-l-4 border-gray-200 pl-4">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Department</span>
+<span class="text-black font-medium">AI Infrastructure &amp; Core Logic</span>
+</div>
+</section>
+<!-- Body Content -->
+<div class="flex-grow flex flex-col gap-8">
+<!-- Executive Summary -->
+<article class="no-break">
+<h2 class="text-2xl font-bold text-black mb-4 flex items-center gap-2">
+<span class="w-2 h-8 bg-primary rounded-full block"></span>
+                        Executive Summary
+                    </h2>
+<p class="text-gray-900 leading-relaxed text-justify mb-4">
+                        This report details the comprehensive architectural overhaul applied to the central inference engine of the ProgrameX platform. Following the "Midnight Glass V6" specification, we have successfully optimized the neural weights distribution, resulting in a net latency reduction of 40% across all high-load clusters. The following data points substantiate the efficiency gains observed during the Q3 stress tests.
+                    </p>
+</article>
+<!-- Technical Analysis & Chart Placeholder -->
+<article class="no-break">
+<h2 class="text-xl font-bold text-black mb-4">Latency Distribution Analysis</h2>
+<div class="w-full h-48 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center relative overflow-hidden mb-4">
+<img alt="Data visualization chart showing a downward trend in latency metrics over time" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" src="images/chart.png"/>
+<div class="z-10 flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-4xl">bar_chart</span>
+<span class="text-xs text-gray-500 font-mono">FIGURE 1.1 - LATENCY METRICS</span>
+</div>
+</div>
+<p class="text-gray-900 leading-relaxed text-justify">
+                        The visual representation above correlates the implementation of the new Sparse Attention Mechanism with the immediate drop in GPU memory consumption.
+                    </p>
+</article>
+<!-- Code Block -->
+<article class="no-break">
+<h2 class="text-xl font-bold text-black mb-3">Core Optimization Logic</h2>
+<div class="bg-[#f3f4f6] border border-gray-300 rounded-lg p-5 font-mono text-xs text-gray-800 overflow-x-hidden relative">
+<div class="absolute top-0 right-0 bg-gray-200 px-2 py-1 text-[10px] font-bold text-gray-500 rounded-bl-lg">PYTHON</div>
+<pre class="whitespace-pre-wrap break-all"><span class="text-purple-700">def</span> <span class="text-blue-700">optimize_inference_stream</span>(tensor_input):
+    <span class="text-gray-500">"""
+    Applies quantization to input tensors for 40% speedup.
+    """</span>
+    config = load_midnight_config(<span class="text-green-700">"v6_stable"</span>)
+
+    <span class="text-purple-700">if</span> tensor_input.sparsity &gt; <span class="text-orange-600">0.85</span>:
+        <span class="text-purple-700">return</span> sparse_matrix_multiply(tensor_input, config.weights)
+
+    <span class="text-purple-700">return</span> standard_inference(tensor_input)</pre>
+</div>
+<div class="mt-2 text-xs text-gray-500 italic">
+                        * Code snippet extracted from module `core.inference.py` at commit `8f2a9c`.
+                    </div>
+</article>
+<!-- RTL Section -->
+<article class="no-break mt-4 pt-6 border-t border-gray-200">
+<h2 class="text-lg font-bold text-black mb-3 text-right" dir="rtl">یادداشت‌های فنی (Farsi Notes)</h2>
+<div class="bg-white border-r-4 border-primary p-4 pr-6 text-right" dir="rtl">
+<p class="text-gray-900 leading-relaxed font-display">
+                            این گزارش به بررسی دقیق بهبودهای معماری انجام شده بر روی موتور اصلی هوش مصنوعی می‌پردازد. تحلیل‌ها نشان‌دهنده کاهش ۴۰ درصدی در تأخیر سیستم است که مستقیماً بر تجربه کاربری تأثیر مثبت دارد. تمامی ماژول‌ها با استاندارد "Midnight Glass V6" همگام‌سازی شده‌اند.
+                        </p>
+</div>
+</article>
+</div>
+<!-- Footer / Watermark -->
+<footer class="report-footer mt-auto pt-8">
+<div class="border-t-2 border-gray-200 pt-4 flex flex-col md:flex-row justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary font-bold">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="text-sm uppercase tracking-wider">Generated by ProgrameX AI</span>
+</div>
+<a class="text-gray-500 text-xs hover:text-primary transition-colors" href="https://Programex.Ai">www.programex.ai</a>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="h-8 w-32 relative mb-1">
+<!-- Abstract signature representation -->
+<img alt="Digital signature" class="w-full h-full object-cover object-center grayscale opacity-60 mix-blend-multiply" data-alt="Digital signature of Eren Taraneh" src="images/signature.png"/>
+</div>
+<p class="text-xs text-gray-900 font-bold uppercase tracking-tight">Architected &amp; Engineered by</p>
+<p class="text-sm font-serif italic text-primary">EREN Taraneh</p>
+</div>
+</div>
+<!-- Print Repeat Helper (Hidden on screen, visible on print if needed for debugging, but CSS handles standard footer) -->
+<div class="hidden print:block w-full text-center mt-2">
+<span class="text-[8px] text-gray-300">PGX-INTERNAL-DOC-V6</span>
+</div>
+</footer>
+</div>
+</main>
+<script src="print.js"></script>
+</body></html>
